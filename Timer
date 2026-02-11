@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>April 1 2026 Countdown</title>
+
+<style>
+html, body {
+    margin: 0;
+    padding: 0;
+    height: 100%;
+    background: #000;
+    font-family: -apple-system, BlinkMacSystemFont, sans-serif;
+    color: white;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+}
+
+.wrapper {
+    width: 100%;
+}
+
+.title {
+    font-size: 18px;
+    letter-spacing: 2px;
+    margin-bottom: 30px;
+    color: #888;
+}
+
+.countdown {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+}
+
+.box {
+    flex: 1;
+}
+
+.number {
+    font-size: 18vw;
+    font-weight: 900;
+    color: #00ffcc;
+    text-shadow: 0 0 20px #00ffcc;
+}
+
+.label {
+    font-size: 12px;
+    letter-spacing: 2px;
+    color: #777;
+}
+
+@media (max-width: 600px) {
+    .countdown {
+        flex-direction: column;
+        gap: 10px;
+    }
+    .number {
+        font-size: 20vw;
+    }
+}
+</style>
+</head>
+<body>
+
+<div class="wrapper">
+    <div class="title">COUNTDOWN TO APRIL 1, 2026</div>
+    <div class="countdown">
+        <div class="box">
+            <div class="number" id="days">0</div>
+            <div class="label">DAYS</div>
+        </div>
+        <div class="box">
+            <div class="number" id="hours">0</div>
+            <div class="label">HOURS</div>
+        </div>
+        <div class="box">
+            <div class="number" id="minutes">0</div>
+            <div class="label">MINUTES</div>
+        </div>
+        <div class="box">
+            <div class="number" id="seconds">0</div>
+            <div class="label">SECONDS</div>
+        </div>
+    </div>
+</div>
+
+<script>
+const target = new Date("2026-04-01T00:00:00").getTime();
+
+function update() {
+    const now = new Date().getTime();
+    const diff = target - now;
+
+    if (diff <= 0) {
+        document.body.innerHTML = "<h1 style='font-size:8vw;color:#00ffcc;'>🎉 It's April 1, 2026! 🎉</h1>";
+        return;
+    }
+
+    const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+    const hours = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+    const minutes = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+    const seconds = Math.floor((diff % (1000 * 60)) / 1000);
+
+    document.getElementById("days").innerText = days;
+    document.getElementById("hours").innerText = hours;
+    document.getElementById("minutes").innerText = minutes;
+    document.getElementById("seconds").innerText = seconds;
+}
+
+setInterval(update, 1000);
+update();
+</script>
+
+</body>
+</html>
